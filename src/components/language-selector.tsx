@@ -11,12 +11,19 @@ export default function LanguageSelector() {
     const interval = setInterval(() => {
       const googleTranslateBar = document.querySelector('.goog-te-banner-frame');
       if (googleTranslateBar) {
-        googleTranslateBar.style.display = 'none';
-        document.body.style.top = '0';
+        (googleTranslateBar as HTMLElement).style.display = 'none';
+        document.body.style.top = '0px';
       }
+      
       const googleTranslateElement = document.getElementById('google_translate_element');
+      const selectElement = googleTranslateElement?.querySelector('select.goog-te-combo');
+      
       if(googleTranslateElement){
          googleTranslateElement.style.display = 'block';
+      }
+      
+      if(selectElement){
+        clearInterval(interval);
       }
     }, 500);
 
