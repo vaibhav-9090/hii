@@ -22,7 +22,9 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
-            <Logo />
+            <Link href="/">
+              <Logo />
+            </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">
               Personalized career and education guidance for a brighter future.
             </p>

@@ -36,7 +36,9 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-card/80 backdrop-blur-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Logo />
+        <Link href="/">
+          <Logo />
+        </Link>
 
         <nav className="hidden md:flex items-center space-x-6">
           {isAuthenticated && (
@@ -96,7 +98,9 @@ const Header = () => {
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <div className="p-4">
                   <div className="flex justify-between items-center mb-6">
-                    <Logo />
+                    <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Logo />
+                    </Link>
                     <Button
                       variant="ghost"
                       size="icon"
