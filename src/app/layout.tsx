@@ -7,6 +7,7 @@ import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
 import { ThemeProvider } from '@/components/theme-provider';
 import LanguageSelector from '@/components/language-selector';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Aarambh - Your Career Journey Starts Here',
@@ -51,6 +52,18 @@ export default function RootLayout({
           <LanguageSelector />
           <Toaster />
         </ThemeProvider>
+        
+        <Script
+          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          strategy="afterInteractive"
+        />
+        <Script id="google-translate-init" strategy="afterInteractive">
+          {`
+            function googleTranslateElementInit() {
+              new window.google.translate.TranslateElement({pageLanguage: 'en', layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+            }
+          `}
+        </Script>
       </body>
     </html>
   );

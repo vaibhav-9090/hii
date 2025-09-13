@@ -11,19 +11,21 @@ import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
-  { name: 'Home', href: '/' },
+  { name: 'Dashboard', href: '/dashboard' },
   { name: 'Career Quiz', href: '/quiz' },
   { name: 'Explorer', href: '/explorer' },
   { name: 'Compare', href: '/compare' },
   { name: 'Pathways', href: '/pathways' },
-  { name: 'Dashboard', href: '/dashboard' },
 ];
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const showAuthButtons = pathname !== '/login';
+  const isHomePage = pathname === '/';
+  const showAuthButtons = !['/login', '/dashboard'].some(path => pathname.startsWith(path));
+  const showNav = !isHomePage && !pathname.startsWith('/login');
+
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-card/80 backdrop-blur-sm">
@@ -31,20 +33,24 @@ const Header = () => {
         <Link href="/" className="flex items-center space-x-2">
           <Logo />
         </Link>
-        <nav className="hidden md:flex items-center space-x-6">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={cn(
-                'text-sm font-medium transition-colors hover:text-primary',
-                pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-              )}
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
+
+        {showNav && (
+            <nav className="hidden md:flex items-center space-x-6">
+            {navItems.map((item) => (
+                <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                    'text-sm font-medium transition-colors hover:text-primary',
+                    pathname === item.href ? 'text-primary' : 'text-muted-foreground'
+                )}
+                >
+                {item.name}
+                </Link>
+            ))}
+            </nav>
+        )}
+
         <div className="flex items-center space-x-2">
            <ThemeToggle />
           {showAuthButtons && (
@@ -71,21 +77,29 @@ const Header = () => {
                           <X className="h-6 w-6" />
                       </Button>
                   </div>
-                  <nav className="flex flex-col space-y-4">
-                    {navItems.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className={cn(
-                          'text-lg font-medium transition-colors hover:text-primary',
-                          pathname === item.href ? 'text-primary' : 'text-foreground'
-                        )}
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </nav>
+
+                  {showNav ? (
+                    <nav className="flex flex-col space-y-4">
+                        {navItems.map((item) => (
+                        <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className={cn(
+                            'text-lg font-medium transition-colors hover:text-primary',
+                            pathname === item.href ? 'text-primary' : 'text-foreground'
+                            )}
+                        >
+                            {item.name}
+                        </Link>
+                        ))}
+                    </nav>
+                  ) : (
+                    <div className="text-center text-muted-foreground">
+                        <p>Welcome to Aarambh! Please login to continue.</p>
+                    </div>
+                  )}
+
                   {showAuthButtons && (
                     <div className="mt-8 flex flex-col space-y-2">
                         <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
