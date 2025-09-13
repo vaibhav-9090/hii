@@ -6,21 +6,6 @@ import { useEffect } from 'react';
 
 export default function LanguageSelector() {
 
-  const handleLanguageSelectorClick = () => {
-    const googleTranslateElement = document.getElementById('google_translate_element');
-    const selectElement = googleTranslateElement?.querySelector('select.goog-te-combo');
-    if (selectElement) {
-        // The widget may be loaded but not immediately visible.
-        // We trigger a mouse event to open the language dropdown.
-        const event = new MouseEvent('mousedown', {
-            bubbles: true,
-            cancelable: true,
-            view: window
-        });
-        selectElement.dispatchEvent(event);
-    }
-  }
-
   useEffect(() => {
     // This logic ensures the default Google Translate UI is hidden
     // and our custom button can take its place.
@@ -52,7 +37,7 @@ export default function LanguageSelector() {
           initial={{ scale: 0, y: 50 }}
           animate={{ scale: 1, y: 0 }}
         >
-        <div id="google_translate_element" onClick={handleLanguageSelectorClick} className="w-16 h-16 rounded-full shadow-lg bg-card hover:bg-muted flex items-center justify-center cursor-pointer overflow-hidden">
+        <div id="google_translate_element" className="w-16 h-16 rounded-full shadow-lg bg-card hover:bg-muted flex items-center justify-center cursor-pointer overflow-hidden">
             <Globe className="h-8 w-8 text-foreground" />
         </div>
       </motion.div>
