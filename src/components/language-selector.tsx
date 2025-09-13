@@ -7,26 +7,15 @@ import { useEffect } from 'react';
 export default function LanguageSelector() {
 
   useEffect(() => {
-    // This logic ensures the default Google Translate UI is hidden
-    // and our custom button can take its place.
+    // This logic ensures the default Google Translate toolbar is hidden.
     const interval = setInterval(() => {
       const googleTranslateBar = document.querySelector('.goog-te-banner-frame');
       if (googleTranslateBar) {
         (googleTranslateBar as HTMLElement).style.display = 'none';
         document.body.style.top = '0px'; // Prevent page from shifting down
-      }
-      
-      const googleTranslateElement = document.getElementById('google_translate_element');
-      const selectElement = googleTranslateElement?.querySelector('select.goog-te-combo');
-      
-      if(googleTranslateElement){
-         googleTranslateElement.style.display = 'block';
-      }
-      
-      if(selectElement){
         clearInterval(interval);
       }
-    }, 100); // Check more frequently
+    }, 100);
 
     return () => clearInterval(interval);
   }, []);
@@ -37,7 +26,7 @@ export default function LanguageSelector() {
           initial={{ scale: 0, y: 50 }}
           animate={{ scale: 1, y: 0 }}
         >
-        <div id="google_translate_element" className="w-16 h-16 rounded-full shadow-lg bg-card hover:bg-muted flex items-center justify-center cursor-pointer overflow-hidden">
+        <div id="google_translate_element" className="w-16 h-16 rounded-full shadow-lg bg-card hover:bg-muted flex items-center justify-center cursor-pointer overflow-hidden relative">
             <Globe className="h-8 w-8 text-foreground" />
         </div>
       </motion.div>
