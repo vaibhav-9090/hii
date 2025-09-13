@@ -6,6 +6,7 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Chatbot from '@/components/chatbot';
 import { ThemeProvider } from '@/components/theme-provider';
+import LanguageSelector from '@/components/language-selector';
 
 export const metadata: Metadata = {
   title: 'Aarambh - Your Career Journey Starts Here',
@@ -47,6 +48,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <Chatbot />
+          <LanguageSelector />
           <Toaster />
         </ThemeProvider>
       </body>
