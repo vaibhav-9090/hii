@@ -72,22 +72,6 @@ export default function StudentDashboardPage() {
                                 </div>
                             </CardContent>
                         </Card>
-
-                        {/* Human Counselor Card */}
-                        <Card className="bg-accent/10">
-                            <CardHeader>
-                                <CardTitle className="flex items-center gap-3">
-                                    <Users className="h-6 w-6 text-accent" />
-                                    Need a Personal Touch?
-                                </CardTitle>
-                                <CardDescription>Sometimes you need to talk to a real person. Book a session with one of our expert career counselors for one-on-one guidance.</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <Link href="/counseling">
-                                    <Button variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">Find a Counselor</Button>
-                                </Link>
-                            </CardContent>
-                        </Card>
                     </div>
 
                     {/* Right Column (Quick Actions) */}

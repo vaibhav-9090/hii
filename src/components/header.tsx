@@ -16,7 +16,6 @@ const navItems = [
   { name: 'Explorer', href: '/explorer' },
   { name: 'Compare', href: '/compare' },
   { name: 'Pathways', href: '/pathways' },
-  { name: 'Counseling', href: '/counseling' },
 ];
 
 const Header = () => {
