@@ -1,7 +1,7 @@
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen, Building, Download, FileText, Star } from 'lucide-react';
+import { BookOpen, Building, Download, FileText, Star, Users } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -52,26 +52,45 @@ export default function StudentDashboardPage() {
                 
                 {/* Main Content Area */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* Personalized Report */}
-                    <Card className="lg:col-span-2 bg-gradient-to-br from-primary/10 to-card">
-                        <CardHeader>
-                            <CardTitle>Your Personalized Career Report</CardTitle>
-                            <CardDescription>Based on your quiz results, we've compiled a detailed report with career recommendations, college suggestions, and more.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="mb-4">Your top persona: <strong>The Creative Problem Solver</strong></p>
-                            <div className="flex flex-col sm:flex-row gap-4">
-                                <Button>
-                                    <Download className="mr-2 h-4 w-4" /> Download Report (PDF)
-                                </Button>
-                                <Link href="/quiz/results">
-                                  <Button variant="outline">View Full Analysis</Button>
-                                </Link>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    {/* Left Column */}
+                    <div className="lg:col-span-2 space-y-8">
+                        {/* Personalized Report */}
+                        <Card className="bg-gradient-to-br from-primary/10 to-card">
+                            <CardHeader>
+                                <CardTitle>Your Personalized Career Report</CardTitle>
+                                <CardDescription>Based on your quiz results, we've compiled a detailed report with career recommendations, college suggestions, and more.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="mb-4">Your top persona: <strong>The Creative Problem Solver</strong></p>
+                                <div className="flex flex-col sm:flex-row gap-4">
+                                    <Button>
+                                        <Download className="mr-2 h-4 w-4" /> Download Report (PDF)
+                                    </Button>
+                                    <Link href="/quiz/results">
+                                    <Button variant="outline">View Full Analysis</Button>
+                                    </Link>
+                                </div>
+                            </CardContent>
+                        </Card>
 
-                    {/* Quick Actions */}
+                        {/* Human Counselor Card */}
+                        <Card className="bg-accent/10">
+                            <CardHeader>
+                                <CardTitle className="flex items-center gap-3">
+                                    <Users className="h-6 w-6 text-accent" />
+                                    Need a Personal Touch?
+                                </CardTitle>
+                                <CardDescription>Sometimes you need to talk to a real person. Book a session with one of our expert career counselors for one-on-one guidance.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Link href="/counseling">
+                                    <Button variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">Find a Counselor</Button>
+                                </Link>
+                            </CardContent>
+                        </Card>
+                    </div>
+
+                    {/* Right Column (Quick Actions) */}
                     <Card>
                         <CardHeader>
                             <CardTitle>Quick Actions</CardTitle>
@@ -85,6 +104,9 @@ export default function StudentDashboardPage() {
                             </Link>
                              <Link href="/pathways" className="block">
                                 <Button variant="secondary" className="w-full justify-start">Discover New Pathways</Button>
+                            </Link>
+                             <Link href="/compare" className="block">
+                                <Button variant="secondary" className="w-full justify-start">Compare Colleges</Button>
                             </Link>
                         </CardContent>
                     </Card>
