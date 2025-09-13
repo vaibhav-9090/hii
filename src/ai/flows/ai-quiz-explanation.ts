@@ -36,7 +36,16 @@ const prompt = ai.definePrompt({
   name: 'aiQuizExplanationPrompt',
   input: {schema: AIQuizExplanationInputSchema},
   output: {schema: AIQuizExplanationOutputSchema},
-  prompt: `You are a career advisor. Explain why these career paths are recommended based on the quiz results.\n\nQuiz Results: {{{quizResults}}}\n\nRecommended Career Paths: {{{careerPaths}}}\n\nExplanation: Based on your quiz results, which indicate strengths and interests in {{{quizResults}}}, the following career paths are recommended: {{{careerPaths}}}. These paths align with your identified interests and strengths. Here's a detailed explanation of why each career path is a good fit for you.\n`
+  prompt: `You are a career advisor. Based on the following quiz results, explain why the recommended career paths are a good fit.
+
+Quiz Results:
+"{{{quizResults}}}"
+
+Recommended Career Paths:
+"{{{careerPaths}}}"
+
+Provide a helpful and encouraging explanation that connects the user's answers to the recommended careers.
+`
 });
 
 const aiQuizExplanationFlow = ai.defineFlow(
