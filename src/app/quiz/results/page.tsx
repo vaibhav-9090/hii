@@ -1,32 +1,19 @@
 import { Suspense } from 'react';
 import { aiQuizExplanation } from '@/ai/flows/ai-quiz-explanation';
+import { careerRecommendation } from '@/ai/flows/career-recommendation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BrainCircuit, Lightbulb, Loader, ServerCrash } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 
-// Mock career paths based on a simple logic
-function getRecommendedCareers(results: string): string[] {
-    if (results.includes("Building a robot") || results.includes("Math or Physics")) {
-        return ["Software Engineer", "Data Scientist", "Mechanical Engineer"];
-    }
-    if (results.includes("Painting, writing") || results.includes("Art or Literature")) {
-        return ["Graphic Designer", "Content Writer", "UX/UI Designer"];
-    }
-    if (results.includes("Organizing a charity event") || results.includes("Social Studies")) {
-        return ["Social Worker", "HR Manager", "Teacher"];
-    }
-    if (results.includes("Analyzing market trends") || results.includes("Economics")) {
-        return ["Financial Analyst", "Marketing Manager", "Product Manager"];
-    }
-    return ["Career Counselor", "Project Manager"];
-}
-
 async function Explanation({ quizResults }: { quizResults: string }) {
-  const recommendedCareers = getRecommendedCareers(quizResults);
+  let recommendedCareers: string[] = [];
   
   try {
+    const recommendationOutput = await careerRecommendation({ quizResults });
+    recommendedCareers = recommendationOutput.careerRecommendations;
+    
     const { explanation } = await aiQuizExplanation({
       quizResults: quizResults,
       careerPaths: recommendedCareers.join(', '),
@@ -58,6 +45,8 @@ async function Explanation({ quizResults }: { quizResults: string }) {
 
   } catch (error) {
     console.error(error);
+    const fallbackCareers = ["Software Engineer", "Data Scientist", "Graphic Designer", "Marketing Manager", "Teacher"];
+    const careersToDisplay = recommendedCareers.length > 0 ? recommendedCareers : fallbackCareers;
     return (
       <Card className="bg-destructive/10 border-destructive">
           <CardHeader>
@@ -67,7 +56,7 @@ async function Explanation({ quizResults }: { quizResults: string }) {
           <CardContent>
             <p className="text-sm">In the meantime, here are some general recommendations based on your answers:</p>
             <div className="mt-4 flex flex-wrap gap-2">
-                {recommendedCareers.map(career => <Badge key={career} variant="destructive">{career}</Badge>)}
+                {careersToDisplay.map(career => <Badge key={career} variant="destructive">{career}</Badge>)}
             </div>
           </CardContent>
       </Card>

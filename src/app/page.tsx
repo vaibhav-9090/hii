@@ -56,7 +56,7 @@ export default function Home() {
             <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
               Your Career Journey Starts Here
             </h1>
-            <p className="text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/80 mb-8">
+            <p className="text-lg md:text-xl max-w-3xl mx-auto text-white/90 mb-8">
               Aarambh provides personalized career and education guidance for students and parents to build a brighter future.
             </p>
             <Link href="/quiz">
