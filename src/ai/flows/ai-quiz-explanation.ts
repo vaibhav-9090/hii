@@ -36,17 +36,17 @@ const prompt = ai.definePrompt({
   name: 'aiQuizExplanationPrompt',
   input: {schema: AIQuizExplanationInputSchema},
   output: {schema: AIQuizExplanationOutputSchema},
-  prompt: `You are an expert career advisor. Your goal is to provide a helpful and encouraging explanation for why certain career paths are recommended to a user based on their quiz answers.
+  prompt: `You are an expert career advisor. Your task is to explain why a user received certain career recommendations based on their quiz answers. Be encouraging and clear.
 
-Analyze the user's quiz results and connect their likely interests and strengths to the provided career recommendations.
+Here is the data:
+1.  **User's Quiz Answers:** "{{{quizResults}}}"
+2.  **Recommended Careers:** "{{{careerPaths}}}"
 
-**User's Quiz Results:**
-"{{{quizResults}}}"
+Based on the quiz answers, analyze the user's likely interests and strengths. Then, connect those traits to the recommended careers. Your explanation should be a single, cohesive paragraph.
 
-**Recommended Career Paths:**
-"{{{careerPaths}}}"
+For example, if the user chose "Building a robot" and was recommended "Software Engineer," you could say something like: "Your interest in building things and solving logical problems, as shown by your choice of 'Building a robot,' aligns perfectly with a career as a Software Engineer, where you would get to design and create technology."
 
-Generate a clear, concise, and positive explanation. Focus on how their preferences align with the nature of the recommended jobs.
+Generate the explanation now.
 `
 });
 
