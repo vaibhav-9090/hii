@@ -8,6 +8,7 @@ import Chatbot from '@/components/chatbot';
 import { ThemeProvider } from '@/components/theme-provider';
 import LanguageSelector from '@/components/language-selector';
 import Script from 'next/script';
+import { AuthProvider } from '@/components/auth-provider';
 
 export const metadata: Metadata = {
   title: 'Aarambh - Your Career Journey Starts Here',
@@ -45,12 +46,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <Chatbot />
-          <LanguageSelector />
-          <Toaster />
+          <AuthProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <Chatbot />
+            <LanguageSelector />
+            <Toaster />
+          </AuthProvider>
         </ThemeProvider>
         
         <Script
