@@ -36,9 +36,7 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-card/80 backdrop-blur-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/">
-          <Logo />
-        </Link>
+        <Logo />
 
         <nav className="hidden md:flex items-center space-x-6">
           {isAuthenticated && (
@@ -72,10 +70,10 @@ const Header = () => {
           {showAuthButtons && (
             <div className="hidden md:flex items-center space-x-2">
               <Link href="/login">
-                <Button>Login</Button>
+                <Button variant="ghost">Login</Button>
               </Link>
               <Link href="/login">
-                <Button variant="outline">Sign Up</Button>
+                <Button>Sign Up</Button>
               </Link>
             </div>
           )}
@@ -98,9 +96,7 @@ const Header = () => {
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <div className="p-4">
                   <div className="flex justify-between items-center mb-6">
-                    <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Logo />
-                    </Link>
+                    <Logo />
                     <Button
                       variant="ghost"
                       size="icon"
@@ -149,13 +145,13 @@ const Header = () => {
                           href="/login"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
-                          <Button className="w-full">Login</Button>
+                          <Button variant="ghost" className="w-full">Login</Button>
                         </Link>
                         <Link
                           href="/login"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
-                            <Button variant="outline" className="w-full">Sign Up</Button>
+                            <Button className="w-full">Sign Up</Button>
                         </Link>
                       </>
                     )}
