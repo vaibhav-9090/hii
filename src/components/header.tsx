@@ -23,16 +23,14 @@ const Header = () => {
   const pathname = usePathname();
 
   const isHomePage = pathname === '/';
-  const showAuthButtons = !['/login', '/dashboard'].some(path => pathname.startsWith(path));
+  const showAuthButtons = !['/login'].some(path => pathname.startsWith(path));
   const showNav = !isHomePage && !pathname.startsWith('/login');
 
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-card/80 backdrop-blur-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center space-x-2">
-          <Logo />
-        </Link>
+        <Logo />
 
         {showNav && (
             <nav className="hidden md:flex items-center space-x-6">
@@ -41,7 +39,7 @@ const Header = () => {
                 key={item.name}
                 href={item.href}
                 className={cn(
-                    'text-sm font-medium transition-colors hover:text-primary',
+                    'text-sm font-medium transition-all duration-300 ease-in-out hover:text-primary hover:-translate-y-px',
                     pathname === item.href ? 'text-primary' : 'text-muted-foreground'
                 )}
                 >
