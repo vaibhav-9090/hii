@@ -54,27 +54,49 @@
   body {
     @apply bg-background text-foreground;
   }
-  .goog-te-gadget-simple {
-    background-color: transparent !important;
-    border: none !important;
+  /* Hides the default google translate toolbar */
+  .goog-te-banner-frame {
+      display: none !important;
   }
-  .goog-te-gadget-simple .goog-te-menu-value span {
-    display: none;
+
+  /* Fix for body shifting down */
+  body {
+      top: 0px !important;
   }
-  .goog-te-gadget-icon {
-    display: none !important;
+
+  /* Ensures the translate element wrapper is displayed */
+  #google_translate_element {
+      display: block;
   }
+  
+  /* Hides the original select dropdown inside our custom button */
   select.goog-te-combo {
     width: 100%;
     height: 100%;
     opacity: 0;
     cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  
+  /* Positions our icon correctly */
+  #google_translate_element svg {
+    position: relative;
+    z-index: 0;
+  }
+  
+  /* These are needed to remove the default Google Translate elements */
+  .goog-te-gadget-simple {
+    background-color: transparent !important;
+    border: none !important;
+  }
+  .goog-te-gadget-simple .goog-te-menu-value,
+  .goog-te-gadget-icon {
+    display: none !important;
   }
   body > .skiptranslate {
     display: none !important;
-  }
-  /* Fix for body shifting down */
-  body {
-    top: 0px !important;
   }
 }
