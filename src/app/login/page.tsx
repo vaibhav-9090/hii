@@ -23,7 +23,7 @@ export type Role = 'student' | 'parent' | 'counselor';
 export default function LoginPage() {
   const [role, setRole] = useState<Role>('student');
   const router = useRouter();
-  const { login } = useAuth();
+  const { login, userRole } = useAuth();
 
   const handleLogin = () => {
     login(role);

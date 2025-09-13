@@ -54,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setIsAuthenticated(false);
     setUserRole(null);
-    router.push('/login');
+    router.push('/');
   };
 
   return (
@@ -81,7 +81,7 @@ const protectedRoutes = [
 ];
 
 function AuthGuard({ children }: { children: ReactNode }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, userRole } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -90,13 +90,16 @@ function AuthGuard({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    // Only run this logic on the client-side
+    if (typeof window === 'undefined') return;
+
     if (isProtectedRoute && !isAuthenticated) {
       router.replace('/login');
     }
     if (pathname === '/login' && isAuthenticated) {
-      router.replace('/dashboard');
+      router.replace(`/dashboard/${userRole || 'student'}`);
     }
-  }, [isAuthenticated, isProtectedRoute, pathname, router]);
+  }, [isAuthenticated, isProtectedRoute, pathname, router, userRole]);
 
   if (isProtectedRoute && !isAuthenticated) {
     return null; // or a loading spinner
