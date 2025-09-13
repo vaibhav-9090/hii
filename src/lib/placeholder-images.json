@@ -53,6 +53,24 @@
       "description": "Abstract background for dashboard header",
       "imageUrl": "https://picsum.photos/seed/dashhead/1200/300",
       "imageHint": "abstract gradient"
+    },
+    {
+      "id": "counselor-1",
+      "description": "Portrait of a friendly female counselor.",
+      "imageUrl": "https://picsum.photos/seed/counselor1/400/400",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "counselor-2",
+      "description": "Portrait of an experienced male counselor.",
+      "imageUrl": "https://picsum.photos/seed/counselor2/400/400",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "counselor-3",
+      "description": "Portrait of a young, approachable career advisor.",
+      "imageUrl": "https://picsum.photos/seed/counselor3/400/400",
+      "imageHint": "young person"
     }
   ]
 }

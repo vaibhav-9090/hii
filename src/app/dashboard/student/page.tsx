@@ -72,6 +72,26 @@ export default function StudentDashboardPage() {
                                 </div>
                             </CardContent>
                         </Card>
+
+                        {/* Human Counselor */}
+                        <Card>
+                             <CardHeader>
+                                <CardTitle>Need a Human Touch?</CardTitle>
+                                <CardDescription>Our expert counselors are here to provide one-on-one guidance to help you navigate your career choices.</CardDescription>
+                            </CardHeader>
+                             <CardContent>
+                               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 rounded-lg bg-secondary/30 p-6">
+                                    <Users className="h-12 w-12 text-primary flex-shrink-0"/>
+                                    <div>
+                                        <h4 className="font-semibold">Book a Personal Session</h4>
+                                        <p className="text-sm text-muted-foreground mt-1 mb-4">Talk to a professional who can provide personalized advice based on your profile and aspirations.</p>
+                                        <Link href="/counseling">
+                                            <Button variant="default">Meet Our Counselors</Button>
+                                        </Link>
+                                    </div>
+                               </div>
+                            </CardContent>
+                        </Card>
                     </div>
 
                     {/* Right Column (Quick Actions) */}
